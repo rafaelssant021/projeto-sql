@@ -1,0 +1,33 @@
+// Quantos alunos existem por sexo.
+
+select sexo, count(*) as total
+from gafanhotos
+group by sexo;
+
+// Média de peso por sexo.
+
+select sexo, avg(peso) as media_peso
+from gafanhotos
+group by sexo;
+
+//Quantos cursos existem por ano.
+
+select ano, count(*) as total_cursos
+from cursos
+group by ano
+order by ano;
+
+// Alunos e seus cursos.
+
+select g.nome as aluno, c.nome as curso
+from gafanhotos g 
+join gafanhoto_assiste_curso ga on g.id = ga.idgafanhoto
+join cursos c on c.idcurso = ga.idcurso;
+
+// Cursos com mais alunos.
+
+select c.nome, count(ga.idgafanhoto) as total_alunos
+from cursos c
+join gafanhoto_assiste_curso ga on c.idcurso = ga.idcurso
+group by c.nome
+order by total_alunos desc;
